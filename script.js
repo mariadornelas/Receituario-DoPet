@@ -186,27 +186,50 @@
     return s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
   }
 
-  function downloadPdf(e) {
-    e.preventDefault();
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+  /* Desenha a receita num canvas grande e devolve a imagem JPEG (ou null se falhar) */
+  function renderPage(k) {
     const big = document.createElement("canvas");
-    const k = 2; /* resolução dobrada para impressão nítida */
     big.width = W * k; big.height = H * k;
     const bx = big.getContext("2d");
     bx.scale(k, k);
     draw(bx, tpl);
+    const data = big.toDataURL("image/jpeg", 0.92);
+    big.width = big.height = 0; /* libera memória (importante no iPhone) */
+    return data && data.length > 5000 ? data : null; /* canvas vazio = falhou */
+  }
+
+  function showError(msg) {
+    const st = $("st"), w2 = $("warn2");
+    st.className = "status warn"; st.textContent = msg;
+    w2.textContent = msg; w2.classList.add("on");
+  }
+
+  /* iPhone/iPad (inclui iPad que se identifica como Mac) */
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function saveBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  }
+
+  async function downloadPdf(e) {
+    e.preventDefault();
     let data;
     try {
-      data = big.toDataURL("image/jpeg", 0.92);
+      data = renderPage(2) || renderPage(1); /* se faltar memória, tenta em resolução menor */
     } catch (err) {
       /* Aberto direto do disco (file://): o navegador bloqueia ler o canvas com imagens externas */
-      const st = $("st"), w2 = $("warn2");
-      const msg = "Não foi possível gerar o PDF: abra a página por um servidor (ex.: Live Server do VS Code ou hospedada no GitHub Pages), não direto do arquivo.";
-      st.className = "status warn"; st.textContent = msg;
-      w2.textContent = msg; w2.classList.add("on");
+      showError("Não foi possível gerar o PDF: abra a página por um servidor (ex.: Live Server do VS Code ou hospedada no GitHub Pages), não direto do arquivo.");
       return;
     }
+    if (!data) { showError("Não foi possível gerar o PDF neste aparelho. Tente de novo ou use outro navegador."); return; }
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
     pdf.addImage(data, "JPEG", 0, 0, 210, 297);
     if (tpl === "ce" && val("duasVias")) {
       pdf.addPage();
@@ -215,7 +238,24 @@
     const nome = slug(val("paciente")) || "paciente";
     const d = ($("data").value || today());
     const tipo = tpl === "ce" ? "controle-especial" : "receita";
-    pdf.save(`${tipo}-${nome}-${d}.pdf`);
+    const fileName = `${tipo}-${nome}-${d}.pdf`;
+    const blob = pdf.output("blob");
+
+    /* No iPhone o download direto não funciona bem: abre a folha de compartilhar
+       com o PDF (Salvar em Arquivos, WhatsApp, AirDrop, assinador...). */
+    if (isIOS && navigator.canShare) {
+      const file = new File([blob], fileName, { type: "application/pdf" });
+      if (navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file] });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return; /* ela fechou a folha: tudo bem */
+          /* outro erro: cai no download normal abaixo */
+        }
+      }
+    }
+    saveBlob(blob, fileName);
   }
 
   function openPv() { render(); document.body.classList.add("pv-open"); }
@@ -252,4 +292,4 @@
   /* Espera imagens e fonte antes da primeira prévia */
   const imgs = [$("img-ce"), $("img-vet")].map(i => i.complete ? Promise.resolve() : new Promise(r => i.onload = r));
   Promise.all([...imgs, document.fonts.load("400 30px Poppins")]).then(() => setTpl(tpl));
-}  
+}

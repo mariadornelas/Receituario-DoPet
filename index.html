@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receituário DoPet</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 
 <body class="ce">
@@ -42,14 +42,15 @@
 
       <fieldset class="dose">
         <legend>Calculadora de dose</legend>
-        <p class="hint">Preencha os dados do medicamento. O resultado pode ser adicionado à prescrição.</p>
-        <label for="dNome">Nome do medicamento</label>
-        <input type="text" id="dNome" placeholder="Ex.: Nome comercial ou princípio ativo">
+        <p class="hint">Preencha os dados do medicamento. O resultado pode ser adicionado à prescrição. <span
+            style="opacity:.6">(versão 5)</span></p>
         <div class="g2">
           <div><label for="dPeso">Peso do animal (kg)</label><input type="text" id="dPeso" inputmode="decimal"
               placeholder="Ex.: 12,4"></div>
           <div><label for="dDose">Dose (mg/kg)</label><input type="text" id="dDose" inputmode="decimal"></div>
         </div>
+        <label for="dNome">Nome do medicamento</label>
+        <input type="text" id="dNome" placeholder="Ex.: Nome comercial ou princípio ativo">
         <div class="g2">
           <div><label for="dConc">Concentração (mg/unid.)</label><input type="text" id="dConc" inputmode="decimal"
               placeholder="Ex.: 100"></div>
@@ -135,8 +136,8 @@
   <img id="img-vet" alt="" hidden src="simples.png">
 
   <script src="jspdf.umd.min.js"></script>
-  <script src="script.js?v=4"></script>
-  <script src="doses.js?v=4"></script>
+  <script src="script.js?v=5"></script>
+  <script src="doses.js?v=5"></script>
 </body>
 
 </html>
