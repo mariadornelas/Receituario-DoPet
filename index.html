@@ -89,25 +89,25 @@
               placeholder="vazio = contínuo"></div>
         </div>
 
-        <div class="dres" id="dRes" aria-live="polite"><span class="hint">Preencha peso, concentração e dose para ver o
-            cálculo.</span></div>
+        <div class="dres" id="dRes" aria-live="polite"><span class="alert">A calculadora não carregou. Confira se o
+            arquivo <b>doses.js</b> está na mesma pasta do HTML.</span></div>
         <button type="button" class="btn primary sm" id="dAdd" disabled>Adicionar à prescrição</button>
+        <div class="medbtns">
+          <button type="button" class="btn ghost sm" id="dSave">Salvar na minha lista</button>
+          <button type="button" class="btn ghost sm" id="dDel" disabled>Excluir da lista</button>
+        </div>
+        <p class="dmsg" id="dMsg" aria-live="polite"></p>
 
         <details class="meds">
           <summary>Meus medicamentos (<span id="dCount">0</span>)</summary>
-          <p class="hint">Salve os medicamentos que ela mais usa, com a dose e a concentração dela. Fica guardado neste
-            navegador.</p>
-          <div class="medbtns">
-            <button type="button" class="btn ghost sm" id="dSave">Salvar o medicamento atual</button>
-            <button type="button" class="btn ghost sm" id="dDel" disabled>Excluir o selecionado</button>
-          </div>
+          <p class="hint">Toque num medicamento para carregá-lo na calculadora. A lista fica guardada neste navegador;
+            exporte um backup de vez em quando.</p>
           <ul id="dList" class="medlist"></ul>
           <div class="medbtns">
             <button type="button" class="btn ghost sm" id="dExport">Exportar lista (backup)</button>
             <label class="btn ghost sm filebtn">Importar lista<input type="file" id="dImport"
                 accept=".json,application/json" hidden></label>
           </div>
-          <p class="hint" id="dMsg"></p>
         </details>
       </fieldset>
 
