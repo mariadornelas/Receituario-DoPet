@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Receituário DoPet</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body class="ce">
@@ -42,19 +42,14 @@
 
       <fieldset class="dose">
         <legend>Calculadora de dose</legend>
-        <p class="hint">Escolha um medicamento salvo ou preencha os dados. A faixa é opcional e serve para avisar quando
-          a dose sair dela.</p>
+        <p class="hint">Preencha os dados do medicamento. O resultado pode ser adicionado à prescrição.</p>
+        <label for="dNome">Nome do medicamento</label>
+        <input type="text" id="dNome" placeholder="Ex.: Nome comercial ou princípio ativo">
         <div class="g2">
           <div><label for="dPeso">Peso do animal (kg)</label><input type="text" id="dPeso" inputmode="decimal"
               placeholder="Ex.: 12,4"></div>
-          <div><label for="dMed">Medicamento salvo</label>
-            <select id="dMed">
-              <option value="">— preencher manualmente —</option>
-            </select>
-          </div>
+          <div><label for="dDose">Dose (mg/kg)</label><input type="text" id="dDose" inputmode="decimal"></div>
         </div>
-        <label for="dNome">Nome do medicamento</label>
-        <input type="text" id="dNome" placeholder="Ex.: Nome comercial ou princípio ativo">
         <div class="g2">
           <div><label for="dConc">Concentração (mg/unid.)</label><input type="text" id="dConc" inputmode="decimal"
               placeholder="Ex.: 100"></div>
@@ -67,19 +62,12 @@
             </select>
           </div>
         </div>
-        <div class="g2">
-          <div><label for="dDose">Dose (mg/kg)</label><input type="text" id="dDose" inputmode="decimal"></div>
-          <div id="dFracWrap"><label for="dFrac">Pode partir em</label>
-            <select id="dFrac">
-              <option value="1">inteiro</option>
-              <option value="0.5">metades (½)</option>
-              <option value="0.25" selected>quartos (¼)</option>
-            </select>
-          </div>
-        </div>
-        <div class="g2">
-          <div><label for="dMin">Faixa mín. mg/kg</label><input type="text" id="dMin" inputmode="decimal"></div>
-          <div><label for="dMax">Faixa máx. mg/kg</label><input type="text" id="dMax" inputmode="decimal"></div>
+        <div id="dFracWrap"><label for="dFrac">Comprimido pode ser partido em</label>
+          <select id="dFrac">
+            <option value="1">inteiro (não partir)</option>
+            <option value="0.5">metades (½)</option>
+            <option value="0.25" selected>quartos (¼)</option>
+          </select>
         </div>
         <div class="g3">
           <div><label for="dVia">Via</label><input type="text" id="dVia" value="via oral"></div>
@@ -91,24 +79,10 @@
 
         <div class="dres" id="dRes" aria-live="polite"><span class="alert">A calculadora não carregou. Confira se o
             arquivo <b>doses.js</b> está na mesma pasta do HTML.</span></div>
-        <button type="button" class="btn primary sm" id="dAdd" disabled>Adicionar à prescrição</button>
         <div class="medbtns">
-          <button type="button" class="btn ghost sm" id="dSave">Salvar na minha lista</button>
-          <button type="button" class="btn ghost sm" id="dDel" disabled>Excluir da lista</button>
+          <button type="button" class="btn primary sm" id="dAdd" disabled>Adicionar à prescrição</button>
+          <button type="button" class="btn ghost sm" id="dClear">Limpar calculadora</button>
         </div>
-        <p class="dmsg" id="dMsg" aria-live="polite"></p>
-
-        <details class="meds">
-          <summary>Meus medicamentos (<span id="dCount">0</span>)</summary>
-          <p class="hint">Toque num medicamento para carregá-lo na calculadora. A lista fica guardada neste navegador;
-            exporte um backup de vez em quando.</p>
-          <ul id="dList" class="medlist"></ul>
-          <div class="medbtns">
-            <button type="button" class="btn ghost sm" id="dExport">Exportar lista (backup)</button>
-            <label class="btn ghost sm filebtn">Importar lista<input type="file" id="dImport"
-                accept=".json,application/json" hidden></label>
-          </div>
-        </details>
       </fieldset>
 
       <fieldset>
@@ -161,8 +135,8 @@
   <img id="img-vet" alt="" hidden src="simples.png">
 
   <script src="jspdf.umd.min.js"></script>
-  <script src="script.js"></script>
-  <script src="doses.js"></script>
+  <script src="script.js?v=4"></script>
+  <script src="doses.js?v=4"></script>
 </body>
 
 </html>

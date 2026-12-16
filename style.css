@@ -554,67 +554,11 @@ select:focus {
   cursor: not-allowed
 }
 
-#dAdd {
-  width: 100%
-}
-
-.meds {
-  margin: 16px 0 0;
-  border-top: 1px dashed var(--line)
-}
-
 .medbtns {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin: 10px 0
-}
-
-.filebtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  color: var(--teal) !important;
-  font-weight: 600
-}
-
-.medlist {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px
-}
-
-.medlist li button {
-  width: 100%;
-  text-align: left;
-  background: #fff;
-  border: 1.5px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font: 15px "Poppins", sans-serif;
-  color: var(--ink);
-  cursor: pointer;
-  min-height: 44px
-}
-
-.medlist li button[aria-pressed=true] {
-  border-color: var(--teal);
-  background: #eef6f5
-}
-
-.medlist small {
-  display: block;
-  color: var(--muted);
-  font-size: 13px
-}
-
-.medlist .empty {
-  color: var(--muted);
-  font-size: 14px;
-  padding: 4px 0
 }
 
 .g2>div,
@@ -624,24 +568,10 @@ select:focus {
   justify-content: flex-end
 }
 
-.dmsg {
-  font-size: 14px;
-  color: var(--teal-d);
-  margin: 4px 0 0;
-  min-height: 0
-}
-
-.dmsg:empty {
-  display: none
-}
-
-.dmsg.warn {
-  color: #a14400;
-  background: #fff1e3;
-  padding: 8px 10px;
-  border-radius: 8px
-}
-
 .dres>.alert:first-child {
   margin-top: 0
+}
+
+#dAdd {
+  flex: 1 1 220px
 }
