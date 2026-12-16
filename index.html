@@ -1,90 +1,168 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Receituário DoPet</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receituário DoPet</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="ce">
-<header>
-  <div>
-    <h1>Gerador de receitas · DoPet</h1>
-    <p>Preencha os campos, confira a prévia e baixe o PDF.</p>
-  </div>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-t="ce" aria-selected="true">Controle especial</button>
-    <button class="tab" role="tab" data-t="vet" aria-selected="false">Receituário simples</button>
-  </div>
-</header>
-
-<main>
-<form id="f" autocomplete="off">
-  <fieldset>
-    <legend>Paciente</legend>
-    <label for="paciente">Nome do paciente</label>
-    <input type="text" id="paciente" placeholder="Ex.: Thor">
-    <div class="only-ce">
-      <label for="especie">Espécie</label>
-      <input type="text" id="especie" placeholder="Ex.: Canina">
+  <header>
+    <div>
+      <h1>Gerador de receitas · DoPet</h1>
+      <p>Preencha os campos, confira a prévia e baixe o PDF.</p>
     </div>
-    <label for="tutor">Tutor</label>
-    <input type="text" id="tutor" placeholder="Nome do tutor">
-    <div class="only-ce">
-      <div class="checks">
-        <label><input type="checkbox" id="usoInterno"> Uso interno</label>
-        <label><input type="checkbox" id="manipular"> Manipular</label>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="ce" aria-selected="true">Controle especial</button>
+      <button class="tab" role="tab" data-t="vet" aria-selected="false">Receituário simples</button>
+    </div>
+  </header>
+
+  <main>
+    <form id="f" autocomplete="off">
+      <fieldset>
+        <legend>Paciente</legend>
+        <label for="paciente">Nome do paciente</label>
+        <input type="text" id="paciente" placeholder="Ex.: Thor">
+        <div class="only-ce">
+          <label for="especie">Espécie</label>
+          <input type="text" id="especie" placeholder="Ex.: Canina">
+        </div>
+        <label for="tutor">Tutor</label>
+        <input type="text" id="tutor" placeholder="Nome do tutor">
+        <div class="only-ce">
+          <div class="checks">
+            <label><input type="checkbox" id="usoInterno"> Uso interno</label>
+            <label><input type="checkbox" id="manipular"> Manipular</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="dose">
+        <legend>Calculadora de dose</legend>
+        <p class="hint">Escolha um medicamento salvo ou preencha os dados. A faixa é opcional e serve para avisar quando
+          a dose sair dela.</p>
+        <div class="g2">
+          <div><label for="dPeso">Peso do animal (kg)</label><input type="text" id="dPeso" inputmode="decimal"
+              placeholder="Ex.: 12,4"></div>
+          <div><label for="dMed">Medicamento salvo</label>
+            <select id="dMed">
+              <option value="">— preencher manualmente —</option>
+            </select>
+          </div>
+        </div>
+        <label for="dNome">Nome do medicamento</label>
+        <input type="text" id="dNome" placeholder="Ex.: Nome comercial ou princípio ativo">
+        <div class="g2">
+          <div><label for="dConc">Concentração (mg/unid.)</label><input type="text" id="dConc" inputmode="decimal"
+              placeholder="Ex.: 100"></div>
+          <div><label for="dUn">Unidade</label>
+            <select id="dUn">
+              <option value="comprimido">comprimido</option>
+              <option value="cápsula">cápsula</option>
+              <option value="mL">mL (líquido)</option>
+              <option value="gota">gota</option>
+            </select>
+          </div>
+        </div>
+        <div class="g2">
+          <div><label for="dDose">Dose (mg/kg)</label><input type="text" id="dDose" inputmode="decimal"></div>
+          <div id="dFracWrap"><label for="dFrac">Pode partir em</label>
+            <select id="dFrac">
+              <option value="1">inteiro</option>
+              <option value="0.5">metades (½)</option>
+              <option value="0.25" selected>quartos (¼)</option>
+            </select>
+          </div>
+        </div>
+        <div class="g2">
+          <div><label for="dMin">Faixa mín. mg/kg</label><input type="text" id="dMin" inputmode="decimal"></div>
+          <div><label for="dMax">Faixa máx. mg/kg</label><input type="text" id="dMax" inputmode="decimal"></div>
+        </div>
+        <div class="g3">
+          <div><label for="dVia">Via</label><input type="text" id="dVia" value="via oral"></div>
+          <div><label for="dFreq">A cada (horas)</label><input type="text" id="dFreq" inputmode="numeric"
+              placeholder="12"></div>
+          <div><label for="dDias">Por (dias)</label><input type="text" id="dDias" inputmode="numeric"
+              placeholder="vazio = contínuo"></div>
+        </div>
+
+        <div class="dres" id="dRes" aria-live="polite"><span class="hint">Preencha peso, concentração e dose para ver o
+            cálculo.</span></div>
+        <button type="button" class="btn primary sm" id="dAdd" disabled>Adicionar à prescrição</button>
+
+        <details class="meds">
+          <summary>Meus medicamentos (<span id="dCount">0</span>)</summary>
+          <p class="hint">Salve os medicamentos que ela mais usa, com a dose e a concentração dela. Fica guardado neste
+            navegador.</p>
+          <div class="medbtns">
+            <button type="button" class="btn ghost sm" id="dSave">Salvar o medicamento atual</button>
+            <button type="button" class="btn ghost sm" id="dDel" disabled>Excluir o selecionado</button>
+          </div>
+          <ul id="dList" class="medlist"></ul>
+          <div class="medbtns">
+            <button type="button" class="btn ghost sm" id="dExport">Exportar lista (backup)</button>
+            <label class="btn ghost sm filebtn">Importar lista<input type="file" id="dImport"
+                accept=".json,application/json" hidden></label>
+          </div>
+          <p class="hint" id="dMsg"></p>
+        </details>
+      </fieldset>
+
+      <fieldset>
+        <legend>Prescrição</legend>
+        <textarea id="prescricao"
+          placeholder="1) Medicamento 10 mg ............ 1 caixa&#10;   Dar 1 comprimido, via oral, a cada 12 horas, por 7 dias.&#10;&#10;2) ..."></textarea>
+        <p class="hint">As quebras de linha são mantidas. Se o texto for grande, a letra diminui sozinha para caber.</p>
+        <div class="warn-inline" id="warn2">A prescrição não coube inteira no papel. Encurte o texto.</div>
+        <label for="data">Data</label>
+        <input type="date" id="data">
+      </fieldset>
+
+      <details class="only-ce">
+        <summary>Identificação do comprador (opcional)</summary>
+        <p class="hint">Se ficar em branco, o espaço sai vazio para ser preenchido à mão na farmácia.</p>
+        <label for="cNome">Nome</label><input type="text" id="cNome">
+        <label for="cCpf">CPF</label><input type="text" id="cCpf" inputmode="numeric">
+        <div class="row">
+          <div><label for="cEnd">Endereço</label><input type="text" id="cEnd"></div>
+          <div><label for="cUf">UF</label><input type="text" id="cUf" maxlength="2"></div>
+        </div>
+        <label for="cEnd2">Endereço (continuação)</label><input type="text" id="cEnd2">
+        <label for="cCidade">Cidade</label><input type="text" id="cCidade">
+        <label for="cTel">Telefone</label><input type="tel" id="cTel">
+      </details>
+
+      <div class="only-ce">
+        <div class="checks" style="margin:0 0 8px">
+          <label><input type="checkbox" id="duasVias" checked> Gerar as 2 vias (farmácia e paciente) no mesmo
+            PDF</label>
+        </div>
       </div>
-    </div>
-  </fieldset>
 
-  <fieldset>
-    <legend>Prescrição</legend>
-    <textarea id="prescricao" placeholder="1) Medicamento 10 mg ............ 1 caixa&#10;   Dar 1 comprimido, via oral, a cada 12 horas, por 7 dias.&#10;&#10;2) ..."></textarea>
-    <p class="hint">As quebras de linha são mantidas. Se o texto for grande, a letra diminui sozinha para caber.</p>
-    <div class="warn-inline" id="warn2">A prescrição não coube inteira no papel. Encurte o texto.</div>
-    <label for="data">Data</label>
-    <input type="date" id="data">
-  </fieldset>
+      <div class="actions">
+        <button type="button" class="btn ghost only-m" id="verPrevia">Prévia</button>
+        <button type="submit" class="btn primary">Baixar PDF</button>
+        <button type="button" class="btn ghost" id="limpar">Limpar</button>
+      </div>
+    </form>
 
-  <details class="only-ce">
-    <summary>Identificação do comprador (opcional)</summary>
-    <p class="hint">Se ficar em branco, o espaço sai vazio para ser preenchido à mão na farmácia.</p>
-    <label for="cNome">Nome</label><input type="text" id="cNome">
-    <label for="cCpf">CPF</label><input type="text" id="cCpf" inputmode="numeric">
-    <div class="row">
-      <div><label for="cEnd">Endereço</label><input type="text" id="cEnd"></div>
-      <div><label for="cUf">UF</label><input type="text" id="cUf" maxlength="2"></div>
-    </div>
-    <label for="cEnd2">Endereço (continuação)</label><input type="text" id="cEnd2">
-    <label for="cCidade">Cidade</label><input type="text" id="cCidade">
-    <label for="cTel">Telefone</label><input type="tel" id="cTel">
-  </details>
+    <section class="preview" aria-label="Prévia">
+      <div class="pv-head"><span>Prévia do PDF</span><button type="button" class="pv-close"
+          id="fecharPrevia">Fechar</button></div>
+      <canvas id="cv" width="1414" height="2000"></canvas>
+      <div class="status" id="st"></div>
+    </section>
+  </main>
 
-  <div class="only-ce">
-    <div class="checks" style="margin:0 0 8px">
-      <label><input type="checkbox" id="duasVias" checked> Gerar as 2 vias (farmácia e paciente) no mesmo PDF</label>
-    </div>
-  </div>
+  <img id="img-ce" alt="" hidden src="controle.png">
+  <img id="img-vet" alt="" hidden src="simples.png">
 
-  <div class="actions">
-    <button type="button" class="btn ghost only-m" id="verPrevia">Prévia</button>
-    <button type="submit" class="btn primary">Baixar PDF</button>
-    <button type="button" class="btn ghost" id="limpar">Limpar</button>
-  </div>
-</form>
-
-<section class="preview" aria-label="Prévia">
-  <div class="pv-head"><span>Prévia do PDF</span><button type="button" class="pv-close" id="fecharPrevia">Fechar</button></div>
-  <canvas id="cv" width="1414" height="2000"></canvas>
-  <div class="status" id="st"></div>
-</section>
-</main>
-
-<img id="img-ce" alt="" hidden src="controle.png">
-<img id="img-vet" alt="" hidden src="simples.png">
-
-<script src="jspdf.umd.min.js"></script>
-<script src="script.js"></script>
+  <script src="jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+  <script src="doses.js"></script>
 </body>
+
 </html>
